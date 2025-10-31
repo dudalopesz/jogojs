@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de Tecnologias</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="game-header">
+            <h1>Jogo de Conhecimento</h1>
+            <p class="subtitle">Arraste cada tecnologia para a categoria correta — teste seus conhecimentos em TI!</p>
+        </header>
+
+        <div class="difficulty-selector">
+            <label for="difficulty">Selecione o nível:</label>
+            <select id="difficulty">
+                <option value="facil">Fácil</option>
+                <option value="medio">Médio</option>
+                <option value="dificil">Difícil</option>
+            </select>
+            <button onclick="iniciarJogo()" class="btn-start">Iniciar Jogo</button>
+        </div>
+
+        <div class="game-area" style="display: none;">
+            <div class="score">Pontuação: <span id="points">100</span></div>
+            
+            <div class="items-container" id="items">
+                <!-- Items will be generated here -->
+            </div>
+
+            <div class="categories-container">
+                <div class="category" data-category="linguagens" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    <h3>Linguagens de Programação</h3>
+                </div>
+                <div class="category" data-category="frameworks" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    <h3>Frameworks / Bibliotecas</h3>
+                </div>
+                <div class="category" data-category="relacional" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    <h3>Banco de Dados Relacional</h3>
+                </div>
+                <div class="category" data-category="naorelacional" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    <h3>Banco de Dados Não Relacional</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="correctSound" src="sounds/correct.mp3"></audio>
+    <audio id="wrongSound" src="sounds/wrong.mp3"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.32/dist/sweetalert2.all.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
